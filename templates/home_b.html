@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home Page B</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Home Page Version B</h2>
+    <button onclick="trackClick()">Click Me (B)</button>
+    <script>
+    function trackClick() {
+        fetch('/track_click', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({version: 'B'})
+        }).then(() => alert('Click tracked!'));
+    }
+    </script>
+</body>
+</html>
